@@ -5,6 +5,9 @@ on:
     branches:
       - 'main'
 
+env:
+  MISE_ENV: ci
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -13,12 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Rust
-        uses: caido/action-setup-rust@v1
+      - name: Install mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
+          version: ${{ vars.CI__MISE_VERSION }}
           cache: false
 
-      - uses: caido/action-publish-crates@v2
+      - uses: katyo/publish-crates@c9f6fdb4620c98d491ffaa6e563cb87388bd6ece
         with:
           registry-token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
           ignore-unpublished-changes: true
