@@ -6,6 +6,9 @@ on:
     branches:
       - 'main'
 
+env:
+  MISE_ENV: ci
+
 concurrency:
   group: test-${{ github.ref_name }}
   cancel-in-progress: true
@@ -19,9 +22,10 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Setup Rust
-        uses: caido/action-setup-rust@v1
+      - name: Install mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
+          version: ${{ vars.CI__MISE_VERSION }}
           cache: false
 
       - name: Run linter
@@ -43,9 +47,10 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Setup Rust
-        uses: caido/action-setup-rust@v1
+      - name: Install mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
+          version: ${{ vars.CI__MISE_VERSION }}
           cache: false
 
       - name: Run tests
